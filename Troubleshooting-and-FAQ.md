@@ -66,7 +66,7 @@ This page addresses common questions, error messages, and troubleshooting proced
 
 ## Frequently Asked Questions (FAQ)
 
-### Can I get banned on VAC-secured multiplayer servers for using PZO?
+### Can I get banned on multiplayer servers for using PZO?
 No. PZO utilizes standard JVM JavaAgent instrumentation (`java.lang.instrument`), which operates entirely within Java's officially supported runtime API. It does not modify game binaries (`ProjectZomboid64.exe`) or hook into protected operating system memory spaces.
 
 ### Does PZO work on Build 41 as well as Build 42?

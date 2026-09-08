@@ -42,7 +42,7 @@ PZO does not alter game logic, item tables, or tile definitions, ensuring seamle
 
 ---
 
-## Anti-Cheat & VAC Compatibility
+## Anti-Cheat Compatibility
 
 * **Non-Destructive Hooking**: PZO operates strictly via standard Java Virtual Machine agent architecture (`-javaagent`). It does not modify game executable binaries (`ProjectZomboid64.exe` / `ProjectZomboid64`) on disk.
-* **Multiplayer Security**: PZO is fully compatible with Steam VAC (Valve Anti-Cheat) and Project Zomboid's built-in server anti-cheat checksum verification.
+* **Multiplayer Security**: PZO is fully compatible with Project Zomboid's built-in server anti-cheat checksum verification.

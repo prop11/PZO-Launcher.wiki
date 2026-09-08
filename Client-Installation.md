@@ -6,7 +6,7 @@ This guide covers installing and verifying the **Project Zomboid Optimiser (PZO)
 
 ## Prerequisites
 
-1. **Project Zomboid**: Build 42 (Unstable/Beta) or Build 41 (Stable).
+1. **Project Zomboid**: Build 42 (Stable) or Build 41 (Legacy).
 2. **Steam Workshop Mod** (Recommended): Subscribe to [Project Zomboid Optimiser](https://steamcommunity.com/sharedfiles/filedetails/?id=3438344604) to unlock the in-game F10 Control Center UI and main menu telemetry integration.
 
 ---

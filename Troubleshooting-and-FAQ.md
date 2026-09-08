@@ -70,7 +70,7 @@ This page addresses common questions, error messages, and troubleshooting proced
 No. PZO utilizes standard JVM JavaAgent instrumentation (`java.lang.instrument`), which operates entirely within Java's officially supported runtime API. It does not modify game binaries (`ProjectZomboid64.exe`) or hook into protected operating system memory spaces.
 
 ### Does PZO work on Build 41 as well as Build 42?
-Yes. PZO is tested and compatible with both Build 42 (Unstable/Beta) and Build 41 (Stable). PZO features dynamically adapt to the game version detected at launch.
+Yes. PZO is tested and compatible with both Build 42 (Stable) and Build 41 (Legacy). PZO features dynamically adapt to the game version detected at launch.
 
 ### How do I completely uninstall PZO?
 1. Delete `PZOptimEngine.jar` (or `PZOServerEngine.jar`) from your game/server directory.

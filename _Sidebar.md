@@ -12,5 +12,5 @@
 
 ### External Links
 * [GitHub Repository](https://github.com/prop11/PZO-Launcher)
-* [Steam Workshop Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3438344604)
+* [Steam Workshop Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3787481250)
 * [Issue Tracker](https://github.com/prop11/PZO-Launcher/issues)

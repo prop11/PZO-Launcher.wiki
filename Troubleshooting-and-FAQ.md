@@ -66,6 +66,18 @@ This page addresses common questions, error messages, and troubleshooting proced
 
 ## Frequently Asked Questions (FAQ)
 
+### Does this require zombiebuddy?
+No.
+
+### Do I need to use the Java mod here on Github?
+Nope. If you only want to use the version found on the Steam Workshop that will work standalone for you. The Java extension is an optional more advanced performance booster for those who want it.
+
+### Is it compatible with (insert mod here)
+Mostly yes, I don't know and havent tested for every mod out there and i really dont want to. Most mods should work with PZO including Zombiebuddy mods. However other performance mods should be used with caution as they could conflict in weird and unexpected ways.
+
+### Is it safe to add/remove mid save?
+Yes, there should be no issues adding or removing PZO mid save.
+
 ### Can I get banned on multiplayer servers for using PZO?
 No. PZO utilizes standard JVM JavaAgent instrumentation (`java.lang.instrument`), which operates entirely within Java's officially supported runtime API. It does not modify game binaries (`ProjectZomboid64.exe`) or hook into protected operating system memory spaces.
 

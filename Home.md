@@ -45,24 +45,29 @@ Explore the sections below to get started:
    * Manual configuration via `ProjectZomboid64.json`.
    * Verifying engine status in the main menu and in-game.
 
-2. **[[Server Installation]]**
+2. **[[Manual Linux Installation|Manual-Linux-Installation]]**
+   * Step-by-step manual setup for Linux desktop, Steam Deck (SteamOS), Flatpak, and headless environments.
+   * Staging `libpzo_native64.so` and configuring Linux JVM flags.
+   * Steam Deck Native vs Proton compatibility mode details.
+
+3. **[[Server Installation]]**
    * Deploying `PZOServerEngine.jar` on 3rd-party hosting providers (Pterodactyl, Docker, G-Portal, Indifferent Broccoli, Nitrado).
    * Configuring `ProjectZomboid64.json` without breaking native Linux launchers.
    * Recommended JVM memory sizing (`-Xms` and `-Xmx`).
 
-3. **[[In-Game Features]]**
+4. **[[In-Game Features]]**
    * Using the F10 Optimization Control Center.
    * Telemetry overlay and performance tabs.
    * Main menu status indicator and notice modals.
 
-4. **[[Architecture and Optimizations|Architecture-and-Optimizations]]**
+5. **[[Architecture and Optimizations|Architecture-and-Optimizations]]**
    * Technical breakdown of bytecode transformations, native C/C++ libraries, and memory governors.
    * How off-heap Netty buffer pooling and multi-core scheduling work.
 
-5. **[[Compatibility and Mods|Compatibility-and-Mods]]**
+6. **[[Compatibility and Mods|Compatibility-and-Mods]]**
    * Coexistence with ZombieBuddy (`zbNative`).
    * Compatibility with workshop mods, overhaul mods, and Java mod loading.
 
-6. **[[Troubleshooting and FAQ|Troubleshooting-and-FAQ]]**
+7. **[[Troubleshooting and FAQ|Troubleshooting-and-FAQ]]**
    * Solutions for common errors (e.g. `SteamAPI_Init() failed - Steam must be running`).
    * Diagnostic checklist and log locations.

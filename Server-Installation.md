@@ -68,6 +68,8 @@ Open `ProjectZomboid64.json` in your host's File Manager:
 
 ## Linux & Docker Steam Environment Notes
 
+> For standalone Linux server CLI setup, permissions, and directory locations, refer to the [[Manual Linux Installation|Manual-Linux-Installation]] guide.
+
 On headless Linux servers and Docker containers, Steamworks native libraries require proper location linking:
 
 1. **`steam_appid.txt`**: Ensure a file named `steam_appid.txt` exists in your server root directory containing the text:

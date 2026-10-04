@@ -2,6 +2,7 @@
 
 * [[Home]]
 * [[Client Installation]]
+* [[Manual Linux Installation|Manual-Linux-Installation]]
 * [[Server Installation]]
 * [[In-Game Features]]
 * [[Architecture and Optimizations|Architecture-and-Optimizations]]

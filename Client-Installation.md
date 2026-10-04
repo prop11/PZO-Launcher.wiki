@@ -35,6 +35,8 @@ This guide covers installing and verifying the **Project Zomboid Optimiser (PZO)
 4. The script creates a backup of `ProjectZomboid64.json`, stages `libpzo_native64.so`, and configures the JVM launch flags.
 5. On Steam Deck, return to **Gaming Mode** and launch Project Zomboid through Steam.
 
+> **Prefer manual setup?** For full step-by-step instructions without running the script (covering Flatpak Steam, Proton compatibility mode, and native library staging), see the dedicated [[Manual Linux Installation|Manual-Linux-Installation]] guide.
+
 ---
 
 ### macOS
@@ -48,6 +50,8 @@ This guide covers installing and verifying the **Project Zomboid Optimiser (PZO)
 ## Option 2: Manual Installation
 
 If you prefer configuring files manually without running an installer:
+
+> **Linux & Steam Deck Users**: For detailed Linux-specific paths, Flatpak instructions, `libpzo_native64.so` staging, and Lua bridge setup, see the full [[Manual Linux Installation|Manual-Linux-Installation]] guide.
 
 1. Copy **`PZOptimEngine.jar`** into your game root directory (where `ProjectZomboid64.json` is located).
 2. If on Windows, copy **`pzo_native64.dll`** into the game root. If on Linux, copy **`libpzo_native64.so`** into `linux64/` or the game root.

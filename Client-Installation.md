@@ -47,6 +47,12 @@ This guide covers installing and verifying the **Project Zomboid Optimiser (PZO)
 
 ---
 
+### Android (Zomdroid)
+For mobile devices running Project Zomboid via the **Zomdroid** launcher:
+* Refer to the dedicated **[[Zomdroid Support & Installation Guide|Zomdroid-Support-and-Installation]]** for step-by-step instance preparation, mobile RAM allocation (`-Xmx`), box64 translation compatibility, and Turnip Vulkan driver recommendations.
+
+---
+
 ## Option 2: Manual Installation
 
 If you prefer configuring files manually without running an installer:

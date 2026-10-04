@@ -33,6 +33,7 @@ PZO is a comprehensive, low-level performance suite and runtime instrumentation 
 | **macOS (Intel & Apple Silicon)** | Build 42 / Build 41 | x86_64 / Rosetta 2 | Command script (`pzo_optimizer.command`), JavaAgent |
 | **Linux Dedicated Servers** | Build 42 / Build 41 | x86_64 (64-bit) | Headless JavaAgent (`-javaagent:PZOServerEngine.jar`) |
 | **Pterodactyl & Docker Panels** | Build 42 / Build 41 | x86_64 (64-bit) | Headless JavaAgent (`-javaagent:PZOServerEngine.jar`) |
+| **Android (Zomdroid)** | Build 42 / Build 41 | ARM64 / box64 | JavaAgent (`-javaagent`), Workshop Lua Mod, Safe Fallback |
 
 ---
 
@@ -50,24 +51,29 @@ Explore the sections below to get started:
    * Staging `libpzo_native64.so` and configuring Linux JVM flags.
    * Steam Deck Native vs Proton compatibility mode details.
 
-3. **[[Server Installation]]**
+3. **[[Zomdroid (Android) Support|Zomdroid-Support-and-Installation]]**
+   * Complete setup guide for running PZO on Android via the Zomdroid launcher.
+   * Thermal and battery optimization via quarter-resolution fog and memory tuning.
+   * Box64 translation compatibility and safe fallback architecture.
+
+4. **[[Server Installation]]**
    * Deploying `PZOServerEngine.jar` on 3rd-party hosting providers (Pterodactyl, Docker, G-Portal, Indifferent Broccoli, Nitrado).
    * Configuring `ProjectZomboid64.json` without breaking native Linux launchers.
    * Recommended JVM memory sizing (`-Xms` and `-Xmx`).
 
-4. **[[In-Game Features]]**
+5. **[[In-Game Features]]**
    * Using the F10 Optimization Control Center.
    * Telemetry overlay and performance tabs.
    * Main menu status indicator and notice modals.
 
-5. **[[Architecture and Optimizations|Architecture-and-Optimizations]]**
+6. **[[Architecture and Optimizations|Architecture-and-Optimizations]]**
    * Technical breakdown of bytecode transformations, native C/C++ libraries, and memory governors.
    * How off-heap Netty buffer pooling and multi-core scheduling work.
 
-6. **[[Compatibility and Mods|Compatibility-and-Mods]]**
+7. **[[Compatibility and Mods|Compatibility-and-Mods]]**
    * Coexistence with ZombieBuddy (`zbNative`).
    * Compatibility with workshop mods, overhaul mods, and Java mod loading.
 
-7. **[[Troubleshooting and FAQ|Troubleshooting-and-FAQ]]**
+8. **[[Troubleshooting and FAQ|Troubleshooting-and-FAQ]]**
    * Solutions for common errors (e.g. `SteamAPI_Init() failed - Steam must be running`).
    * Diagnostic checklist and log locations.

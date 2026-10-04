@@ -46,3 +46,14 @@ PZO does not alter game logic, item tables, or tile definitions, ensuring seamle
 
 * **Non-Destructive Hooking**: PZO operates strictly via standard Java Virtual Machine agent architecture (`-javaagent`). It does not modify game executable binaries (`ProjectZomboid64.exe` / `ProjectZomboid64`) on disk.
 * **Multiplayer Security**: PZO is fully compatible with Project Zomboid's built-in server anti-cheat checksum verification.
+
+---
+
+## Mobile & Translation Layers (Zomdroid & Box64)
+
+PZO is engineered to run reliably on **ARM64 mobile devices** running under `box64` translation via [Zomdroid](https://github.com/udarmolota/zomdroid):
+
+* **Safe SIMD Fallback**: If `box64` or the mobile processor does not support desktop x86_64 AVX2 vector instructions, PZO safely degrades to pure Java calculations without crashing.
+* **Driver Adaptability**: If mobile OpenGL drivers (Turnip, Zink, ANGLE, GL4ES) lack desktop OpenGL 4.4 `GL_ARB_buffer_storage`, PZO dynamically reverts to standard vertex streaming.
+* **Mobile Resource Conservation**: The Lua mod and Java engine eliminate excessive blood splats, corpse sound spam, and fog fragment fillrate math, significantly reducing mobile heat and thermal throttling.
+* For complete mobile setup instructions, see the **[[Zomdroid Support & Installation Guide|Zomdroid-Support-and-Installation]]**.

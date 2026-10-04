@@ -3,6 +3,7 @@
 * [[Home]]
 * [[Client Installation]]
 * [[Manual Linux Installation|Manual-Linux-Installation]]
+* [[Zomdroid (Android) Support|Zomdroid-Support-and-Installation]]
 * [[Server Installation]]
 * [[In-Game Features]]
 * [[Architecture and Optimizations|Architecture-and-Optimizations]]

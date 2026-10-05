@@ -185,6 +185,14 @@ To achieve stable 40–60 FPS on mobile:
   2. Confirm `"-javaagent:PZOptimEngine.jar"` is present in `"vmArgs"`.
   3. Ensure `Zomboid/Lua/pzo_status.json` exists in your user profile directory.
 
+### 5. Characters and Zombies Appear Solid Red
+* **Cause**: Desktop shaders using `#version 330` with `layout (location = ...) in` fail to compile or link on mobile GL4ES / OpenGLES 2.0 when paired with `#version 110` fragment shaders, causing a shader fallback where `vertColour` evaluates to pure red `(1.0, 0.0, 0.0)`.
+* **Fix**: Use the dedicated **`zomdroid`** branch of PZO. The `zomdroid` branch converts all character, zombie, and clothing mask shaders (`basicEffect`, `basicEffect_static`, `bodyMask`, `dirtMask`, `overlayMask`) to strict GLSL 1.20 with standard `attribute` and `varying` syntax and sets clean unit vertex colors.
+
+### 6. Vehicles Missing Textures or Rendering Pitch Black
+* **Cause**: Stock desktop vehicle shaders (`vehicle.frag`, `vehicle_multiuv.frag`) declare 10 texture samplers (including reflection cubemaps). Mobile OpenGLES 2.0 and GL4ES have a hardware limit of `GL_MAX_TEXTURE_IMAGE_UNITS = 8` (units 0–7). Texture units 8 and 9 fail to bind on mobile GPUs, causing vehicle body textures to drop completely.
+* **Fix**: Use the **`zomdroid`** branch of PZO. The `zomdroid` branch replaces vehicle shaders with the optimized 8-sampler non-reflection pipeline, ensuring vehicles render with full textures, paint colors, blood, rust, and damage overlays without exceeding mobile texture unit limits.
+
 ---
 
 ## Community & Resources

@@ -191,9 +191,12 @@ Follow the standard Linux steps in Part 1. Your paths are:
 * Native Library: `libpzo_native64.so`
 
 ### 2. If Running Under Proton (Windows Compatibility Mode)
-When running via Proton, the game runs the Windows executable inside a wine prefix:
-1. Copy **`PZOptimEngine.jar`** and **`pzo_native64.dll`** (not `.so`) into your game directory.
-2. In `ProjectZomboid64.json`, ensure `-Djava.library.path=win64/:natives/:.` is retained.
+> [!TIP]
+> **Automatic Proton Detection**: As of v0.9.9.5+, running `pzo_optimizer.sh` on Linux or Steam Deck automatically detects whether your installation is running the Windows depot under Proton (by checking for `ProjectZomboid64.exe` or `win64/`). It will deploy `pzo_native64.dll`, configure `win64/` paths, and sync `pzo_status.json` into your Proton prefix automatically!
+
+If performing a manual setup under Proton:
+1. Copy **`PZOptimEngine.jar`** and **`pzo_native64.dll`** into your game directory (`ProjectZomboid/` and `win64/`).
+2. In `ProjectZomboid64.json`, ensure `-Djava.library.path=win64/;natives/;` is retained.
 3. The Zomboid user profile lives inside the Proton prefix. Also copy `pzo_status.json` into the prefix:
    ```bash
    export PROTON_PZ="$HOME/.local/share/Steam/steamapps/compatdata/108600/pfx/drive_c/users/steamuser/Zomboid/Lua"

@@ -5,6 +5,7 @@
 * [[Manual Linux Installation|Manual-Linux-Installation]]
 * [[Zomdroid (Android) Support|Zomdroid-Support-and-Installation]]
 * [[Server Installation]]
+  * [[GTXGaming & Script Setup (No JSON)|Server-Installation-GTX-and-Batch-Scripts]]
 * [[In-Game Features]]
 * [[Architecture and Optimizations|Architecture-and-Optimizations]]
 * [[Compatibility and Mods|Compatibility-and-Mods]]

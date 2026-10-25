@@ -19,6 +19,9 @@ Running a dedicated Project Zomboid server with 10-64+ players often causes:
 
 ## Installation Steps (Pterodactyl / Docker / Web Panels)
 
+> **Can't find `ProjectZomboid64.json` on your server (e.g., GTXGaming, Windows Server, `StartServer64.bat`, or `start-server.sh`)?**
+> Many dedicated server hosts launch Java directly via startup scripts or a panel Commandline Manager rather than a root `ProjectZomboid64.json`. Follow our dedicated sub-guide here: **[[Server Setup Without ProjectZomboid64.json (GTXGaming & Startup Scripts)|Server-Installation-GTX-and-Batch-Scripts]]**.
+
 ### Step 1: Upload `PZOServerEngine.jar`
 Using your hosting panel's **File Manager** or an **SFTP/FTP client** (FileZilla / WinSCP):
 1. Download **`PZOServerEngine.jar`** from the latest release on GitHub.

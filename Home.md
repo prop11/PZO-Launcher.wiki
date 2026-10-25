@@ -58,6 +58,7 @@ Explore the sections below to get started:
 
 4. **[[Server Installation]]**
    * Deploying `PZOServerEngine.jar` on 3rd-party hosting providers (Pterodactyl, Docker, G-Portal, Indifferent Broccoli, Nitrado).
+   * **[[Server Setup Without ProjectZomboid64.json (GTXGaming / StartServer64.bat / start-server.sh)|Server-Installation-GTX-and-Batch-Scripts]]**.
    * Configuring `ProjectZomboid64.json` without breaking native Linux launchers.
    * Recommended JVM memory sizing (`-Xms` and `-Xmx`).
 

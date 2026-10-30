@@ -84,6 +84,11 @@ No. PZO utilizes standard JVM JavaAgent instrumentation (`java.lang.instrument`)
 ### Does PZO work on Build 41 as well as Build 42?
 Yes. PZO is tested and compatible with both Build 42 (Stable) and Build 41 (Legacy). PZO features dynamically adapt to the game version detected at launch.
 
-### How do I completely uninstall PZO?
+### How do I completely uninstall PZO? 
+**Automatic**
+Just re-run the installer. It will give you an option to uninstall
+
+
+**Manual mode**
 1. Delete `PZOptimEngine.jar` (or `PZOServerEngine.jar`) from your game/server directory.
 2. In Steam, right-click **Project Zomboid** > **Properties** > **Installed Files** > **Verify integrity of game files**. Steam will verify and restore the default `ProjectZomboid64.json`.

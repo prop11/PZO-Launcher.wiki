@@ -1,110 +1,85 @@
 # Client Installation Guide
 
-This guide covers installing and verifying the **Project Zomboid Optimiser (PZO)** client engine (`PZOptimEngine.jar`) on Windows, Linux, Steam Deck, and macOS.
+This guide covers installing and checking the **Project Zomboid Optimiser (PZO)** client engine (`PZOptimEngine.jar`) on Windows, Linux, Steam Deck and macOS.
 
 ---
 
 ## Prerequisites
 
 1. **Project Zomboid**: Build 42 (Stable) or Build 41 (Legacy).
-2. **Steam Workshop Mod** (Recommended): Subscribe to [Project Zomboid Optimiser](https://steamcommunity.com/sharedfiles/filedetails/?id=3438344604) to unlock the in-game F10 Control Center UI and main menu telemetry integration.
+2. **Steam Workshop mod** (recommended): subscribe to [Project Zomboid Optimiser](https://steamcommunity.com/sharedfiles/filedetails/?id=3787481250) and enable it for the PZO options menu and main menu status.
 
 ---
 
-## Option 1: Automated 1-Click Installers
+## Option 1: PZO Setup (recommended)
+
+PZO Setup finds your game, picks memory and collector settings for your PC, backs up your files, checks the new launch settings against the game's own Java before saving them, and can update, repair or uninstall later.
 
 ### Windows
-1. Download the latest `PZO-Optimizer-Windows.zip` from the [Releases](https://github.com/prop11/PZO-Launcher/releases) page.
-2. Extract the archive into your Project Zomboid installation directory (typically `C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\`).
-3. Double-click **`install.bat`** (or launch `PZO_Optimizer.exe`).
-4. The installer automatically detects your game installation, backs up your existing `ProjectZomboid64.json`, deploys `pzo_native64.dll`, and attaches `PZOptimEngine.jar`.
-5. Launch Project Zomboid normally through Steam.
+1. Download **`PZO-Setup.zip`** from the [Releases](https://github.com/prop11/PZO-Launcher/releases) page.
+2. Right-click the zip and choose **Properties**. If you see **Unblock**, tick it and click **OK**. Do this **before** extracting: with Smart App Control on, Windows otherwise blocks `install.bat` without saying why.
+3. Right-click the zip and choose **Extract All**. Open the extracted folder and double-click **`install.bat`** (it may show as **install**).
+4. Select your game, keep the suggested settings, choose **Review changes**, then **Install PZO**. Setup tells you how to start the game when it finishes.
+5. Launch Project Zomboid from Steam as normal.
+
+**Advanced options** let you pick an earlier release, change how the game starts (normal start, an alternative `ProjectZomboid64.bat`, or both), or adjust memory and collector. Run Setup again to update, repair the launch settings, or uninstall. If Java reports multiple garbage collectors, choose **Repair**.
+
+> Windows has no `pzo_native64.dll` any more. The engine loads itself, so there is nothing else to copy. Prefer to set it up by hand? See [[Manual Windows Installation|Manual-Windows-Installation]].
 
 ---
 
 ### Linux Desktop & Steam Deck
-1. Download `PZO_Optimizer_macOS_Linux.zip` from the [Releases](https://github.com/prop11/PZO-Launcher/releases) page.
-2. Extract the files into your Project Zomboid directory:
-   * **Standard Linux**: `~/.local/share/Steam/steamapps/common/ProjectZomboid/`
-   * **Steam Deck**: Switch to **Desktop Mode** (Power menu > Switch to Desktop), then open Dolphin file manager to the path above.
-3. Open a terminal in that folder and make the script executable:
-   ```bash
-   chmod +x pzo_optimizer.sh
-   ./pzo_optimizer.sh
-   ```
-4. The script creates a backup of `ProjectZomboid64.json`, stages `libpzo_native64.so`, and configures the JVM launch flags.
-5. On Steam Deck, return to **Gaming Mode** and launch Project Zomboid through Steam.
+Setup needs **Python 3.9 or newer**. It opens a desktop window when Tk is available; add `--cli` to use the terminal.
 
-> **Prefer manual setup?** For full step-by-step instructions without running the script (covering Flatpak Steam, Proton compatibility mode, and native library staging), see the dedicated [[Manual Linux Installation|Manual-Linux-Installation]] guide.
+1. Download **`PZO_Optimizer_macOS_Linux.zip`** from the [Releases](https://github.com/prop11/PZO-Launcher/releases) page and extract it anywhere (it doesn't have to be in the game folder).
+   * **Steam Deck**: switch to **Desktop Mode** first (Power menu > Switch to Desktop).
+2. Open a terminal in the extracted folder and run:
+   ```bash
+   chmod +x pzo_optimizer.sh && ./pzo_optimizer.sh
+   ```
+3. Pick your game and install. Setup backs up `ProjectZomboid64.json`, copies `PZOptimEngine.jar` and `libpzo_native64.so`, and sets the launch options. If Steam runs the Windows version under Proton, it detects that and sets up the Windows way instead.
+4. On Steam Deck, go back to **Gaming Mode**. Launch Project Zomboid from Steam.
+
+> **Prefer manual setup?** See [[Manual Linux Installation|Manual-Linux-Installation]] (Flatpak Steam, Proton, custom layouts and servers).
 
 ---
 
 ### macOS
-1. Download `PZO_Optimizer_macOS_Linux.zip`.
-2. Extract the files into your game folder (typically `~/Library/Application Support/Steam/steamapps/common/ProjectZomboid/`).
-3. Right-click **`pzo_optimizer.command`** and choose **Open** (grant terminal execution permission if prompted).
-4. Launch Project Zomboid via Steam.
+1. Download **`PZO_Optimizer_macOS_Linux.zip`** and extract it.
+2. Double-click **`pzo_optimizer.command`** (or run `bash pzo_optimizer.sh` in Terminal). If macOS refuses to open it, right-click it and choose **Open**. Python 3.9 or newer is needed.
+3. Launch Project Zomboid from Steam.
 
 ---
 
 ### Android (Zomdroid)
-For mobile devices running Project Zomboid via the **Zomdroid** launcher:
-* Refer to the dedicated **[[Zomdroid Support & Installation Guide|Zomdroid-Support-and-Installation]]** for step-by-step instance preparation, mobile RAM allocation (`-Xmx`), box64 translation compatibility, and Turnip Vulkan driver recommendations.
+See **[[Zomdroid Support & Installation Guide|Zomdroid-Support-and-Installation]]** for instance setup, mobile memory (`-Xmx`), box64 and Turnip driver advice.
 
 ---
 
 ## Option 2: Manual Installation
 
-If you prefer configuring files manually without running an installer:
+Both platforms now start the game through PZO's own entry point (`"mainClass": "com/pzoptimizer/PZOEntrypoint"`) with `PZOptimEngine.jar` on the class path. What loads the engine differs:
 
-> **Linux & Steam Deck Users**: For detailed Linux-specific paths, Flatpak instructions, `libpzo_native64.so` staging, and Lua bridge setup, see the full [[Manual Linux Installation|Manual-Linux-Installation]] guide.
+| Platform | Files | How the engine loads |
+|---|---|---|
+| **Windows** (and Proton) | `PZOptimEngine.jar` only | Loads itself; needs `-XX:+EnableDynamicAgentLoading`. No DLL, no `-javaagent`. |
+| **Linux** (native) | `PZOptimEngine.jar` + `libpzo_native64.so` (1.9.7) | `-agentlib:pzo_native64` |
 
-1. Copy **`PZOptimEngine.jar`** into your game root directory (where `ProjectZomboid64.json` is located).
-2. If on Windows, copy **`pzo_native64.dll`** into the game root. If on Linux, copy **`libpzo_native64.so`** into `linux64/` or the game root.
-3. Open `ProjectZomboid64.json` in a text editor (e.g. Notepad, VS Code).
-4. Add `"-javaagent:PZOptimEngine.jar"` to the top of your `"vmArgs"` array:
-
-```json
-{
-  "mainClass": "zombie/gameStates/MainScreenState",
-  "classpath": [
-    "PZOptimEngine.jar",
-    "java/.",
-    "java/projectzomboid.jar"
-  ],
-  "vmArgs": [
-    "-javaagent:PZOptimEngine.jar",
-    "-Xmx8192m",
-    "-Djava.awt.headless=true",
-    "-XX:+UseZGC",
-    "-XX:-OmitStackTraceInFastThrow",
-    "-XX:+ExitOnOutOfMemoryError"
-  ]
-}
-```
-5. Save the file and launch Project Zomboid via Steam.
+Step-by-step guides:
+* **[[Manual Windows Installation|Manual-Windows-Installation]]**
+* **[[Manual Linux Installation|Manual-Linux-Installation]]**
 
 ---
 
-## Verifying Engine Activation
+## Checking It Works
 
-Once Project Zomboid boots, you can confirm PZO is active in two ways:
-
-### 1. Main Menu Status Icon
-Look at the **top-right corner** of the Project Zomboid main menu:
-* **Active**: Displays the PZO gear/engine icon. Hovering over it shows tooltip: `"PZO Engine Active"`.
-* **Inactive**: Displays a dim icon with tooltip: `"PZO Engine Inactive"`.
-
-### 2. In-Game F10 Control Center
-Press **F10** during gameplay:
-* If active, **Tab 7 ([+] JVM Engine)** will be populated with live hardware gauges, real-time GC pause latency (ms), heap usage, and optimization flags.
-* If inactive, Tab 7 will prompt you to install the client engine.
+* **Engine log:** open `Zomboid/Lua/pzo_engine.log` (in your user folder, or under the `-cachedir` you play with). It should start with `Project Zomboid Build 42 - Config & Engine Optimizer (PZO)`.
+* **Main menu:** with the Workshop mod enabled, the PZO status shows on the main menu.
+* **In game:** the PZO options open from the Workshop mod.
 
 ---
 
-## Uninstallation / Reverting
+## Uninstalling
 
-To uninstall PZO and return to completely stock vanilla settings:
-1. Delete `PZOptimEngine.jar` from your game folder.
-2. In Steam, right-click **Project Zomboid** > **Properties** > **Installed Files** > **Verify integrity of game files**. Steam will restore the stock `ProjectZomboid64.json` automatically.
-*(Or restore from `ProjectZomboid64.json.bak` created by the installer).*
+* **Installed with Setup:** run Setup again and choose **Uninstall**. It restores your launch settings from its backups.
+* **By hand:** restore `ProjectZomboid64.json.bak` (or use Steam: right-click **Project Zomboid** > **Properties** > **Installed Files** > **Verify integrity of game files**), then delete `PZOptimEngine.jar` and, on Linux, `libpzo_native64.so` from the game, `linux64/` and `natives/` folders.

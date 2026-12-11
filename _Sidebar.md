@@ -2,6 +2,7 @@
 
 * [[Home]]
 * [[Client Installation]]
+* [[Manual Windows Installation|Manual-Windows-Installation]]
 * [[Manual Linux Installation|Manual-Linux-Installation]]
 * [[Zomdroid (Android) Support|Zomdroid-Support-and-Installation]]
 * [[Server Installation]]

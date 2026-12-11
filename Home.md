@@ -28,9 +28,9 @@ PZO is a comprehensive, low-level performance suite and runtime instrumentation 
 
 | Environment | Supported Versions | Architecture | Optimization Mode |
 |---|---|---|---|
-| **Windows Desktop** | Build 42 / Build 41 | x86_64 (64-bit) | 1-Click Installer (`install.bat`), Native DLL, JavaAgent |
-| **Linux Desktop & Steam Deck** | Build 42 / Build 41 | x86_64 (64-bit) | Shell script (`pzo_optimizer.sh`), Native SO, JavaAgent |
-| **macOS (Intel & Apple Silicon)** | Build 42 / Build 41 | x86_64 / Rosetta 2 | Command script (`pzo_optimizer.command`), JavaAgent |
+| **Windows Desktop** | Build 42 / Build 41 | x86_64 (64-bit) | PZO Setup (`PZO-Setup.zip`), self-loading engine (no DLL) |
+| **Linux Desktop & Steam Deck** | Build 42 / Build 41 | x86_64 (64-bit) | PZO Setup (`pzo_optimizer.sh`), native SO loads the engine |
+| **macOS (Intel & Apple Silicon)** | Build 42 / Build 41 | x86_64 / Rosetta 2 | PZO Setup (`pzo_optimizer.command`) |
 | **Linux Dedicated Servers** | Build 42 / Build 41 | x86_64 (64-bit) | Headless JavaAgent (`-javaagent:PZOServerEngine.jar`) |
 | **Pterodactyl & Docker Panels** | Build 42 / Build 41 | x86_64 (64-bit) | Headless JavaAgent (`-javaagent:PZOServerEngine.jar`) |
 | **Android (Zomdroid)** | Build 42 / Build 41 | ARM64 / box64 | JavaAgent (`-javaagent`), Workshop Lua Mod, Safe Fallback |
@@ -42,14 +42,12 @@ PZO is a comprehensive, low-level performance suite and runtime instrumentation 
 Explore the sections below to get started:
 
 1. **[[Client Installation]]**
-   * Automated installers for Windows, Linux, Steam Deck, and macOS.
-   * Manual configuration via `ProjectZomboid64.json`.
-   * Verifying engine status in the main menu and in-game.
+   * PZO Setup for Windows, Linux, Steam Deck, and macOS.
+   * Checking the engine is active, and uninstalling.
 
-2. **[[Manual Linux Installation|Manual-Linux-Installation]]**
-   * Step-by-step manual setup for Linux desktop, Steam Deck (SteamOS), Flatpak, and headless environments.
-   * Staging `libpzo_native64.so` and configuring Linux JVM flags.
-   * Steam Deck Native vs Proton compatibility mode details.
+2. **Manual installation**
+   * **[[Manual Windows Installation|Manual-Windows-Installation]]**: `PZOptimEngine.jar` only, editing `ProjectZomboid64.json` by hand (no DLL).
+   * **[[Manual Linux Installation|Manual-Linux-Installation]]**: Linux desktop, Steam Deck, Flatpak, Proton and headless servers, with `libpzo_native64.so`.
 
 3. **[[Zomdroid (Android) Support|Zomdroid-Support-and-Installation]]**
    * Complete setup guide for running PZO on Android via the Zomdroid launcher.

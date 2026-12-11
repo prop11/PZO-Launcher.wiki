@@ -9,7 +9,7 @@ Project Zomboid Optimiser (PZO) is engineered for maximum coexistence with stand
 | Game Build | Client Support | Dedicated Server Support | Notes |
 |---|---|---|---|
 | **Build 42 (Stable)** | Full | Full | Full support for 32-thread simulation, chunk streaming, and Build 42 bytecode fixes. |
-| **Build 41 (Legacy)** | Full | Full | Compatible with Build 41 Java 17 runtimes, networking tuners, and timer governors. |
+| **Build 41 (Legacy)** | None | None | No Longer Compatible with Build 41 Java 17 runtimes, networking tuners, and timer governors. |
 
 ---
 
